@@ -3,11 +3,21 @@
   "name": "rh-pro-luxury-for-women",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-23",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/login*", "/dashboard*"]
+    "run_worker_first": [
+      "/api/*",
+      "/login*",
+      "/dashboard*"
+    ],
+    "html_handling": "none",
+    "not_found_handling": "none"
   },
-  "observability": { "enabled": true }
+  "observability": {
+    "enabled": true
+  }
 }
