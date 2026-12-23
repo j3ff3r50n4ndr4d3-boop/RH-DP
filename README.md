@@ -34,3 +34,7 @@ No painel Cloudflare, autorize o acesso ao repositório GitHub se desejar usar W
 - Nunca coloque credenciais em código, commits ou variáveis públicas.
 - A aplicação deve exigir autenticação e autorização por perfil.
 - Dados pessoais e trabalhistas devem ter controle de acesso e auditoria.
+
+
+## Publicação Cloudflare
+O workflow de deploy executa na branch `main`. O setup-node não usa cache npm, pois o repositório ainda não mantém lockfile versionado.
