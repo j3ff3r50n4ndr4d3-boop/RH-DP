@@ -14,9 +14,9 @@
   "dependencies": {
     "@neon/auth": "^0.9.0",
     "@neondatabase/serverless": "^1.0.2",
-    "next": "^15.5.7",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "@opennextjs/cloudflare": "latest"
   },
   "devDependencies": {
