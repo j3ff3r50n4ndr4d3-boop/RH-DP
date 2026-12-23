@@ -2,28 +2,33 @@
 
 Sistema independente de Recursos Humanos e Departamento Pessoal.
 
-## Stack
+## Plataforma
 - Next.js App Router + TypeScript
-- Neon PostgreSQL
-- Neon Auth (Better Auth gerenciado)
-- Netlify para hospedagem
-
-## Configuração local
-1. Copie `.env.example` para `.env.local`.
-2. Preencha `DATABASE_URL` com a conexão privada do Neon.
-3. Gere `NEON_AUTH_COOKIE_SECRET` com `openssl rand -base64 32`.
-4. Execute `npm install` e depois `npm run dev`.
-
-## Segurança
-- Nunca exponha DATABASE_URL no navegador.
-- A criação de usuários deve ser controlada pelo administrador.
-- O primeiro usuário autenticado será provisionado como administrador se ainda não houver perfis cadastrados.
-- Usuários seguintes precisam receber um perfil autorizado em `user_profiles`.
-- A API verifica a sessão e o papel antes de permitir cadastros.
-- Revise permissões, RLS e fluxos de recuperação antes de inserir dados reais.
+- Neon PostgreSQL + Neon Auth (Better Auth)
+- Cloudflare Workers + Workers Static Assets
+- GitHub Actions para CI/CD
 
 ## Banco de dados
-Projeto Neon `rh-pro-luxury-for-women`, banco `rh_pro`, região São Paulo. Schema inicial criado para empresas, perfis, departamentos, cargos, colaboradores, ponto, afastamentos, folha, benefícios, documentos, parâmetros e auditoria.
+Projeto Neon: `rh-pro-luxury-for-women`, banco `rh_pro`, região São Paulo. O schema inicial está em `db/schema.sql`.
 
-## Estado inicial
-Autenticação, sessão protegida, dashboard e cadastro/listagem inicial de colaboradores. Folha oficial, férias, ponto completo, documentos e relatórios continuam em desenvolvimento.
+## Variáveis de ambiente
+Configure como secrets no GitHub Actions:
+- `DATABASE_URL` — conexão privada do Neon, nunca exponha no cliente.
+- `NEON_AUTH_BASE_URL` — endpoint de Neon Auth.
+- `NEON_AUTH_COOKIE_SECRET` — segredo de sessão forte, exclusivo do servidor.
+- `CLOUDFLARE_API_TOKEN` — token Cloudflare com permissões de editar Workers e ler conta.
+- `CLOUDFLARE_ACCOUNT_ID` — ID da conta Cloudflare.
+
+## Deploy
+A migração usa vinext, recomendado pela Cloudflare para aplicações Next.js em Workers:
+1. Execute `npm install`.
+2. Execute `npx vinext check` e corrija incompatibilidades.
+3. Configure os secrets citados no GitHub.
+4. O workflow `.github/workflows/deploy-cloudflare.yml` publica após push na `main`.
+
+A primeira implantação precisa ser validada em preview e testada antes de usar dados reais de funcionários.
+
+## Segurança
+- Nunca coloque credenciais em código, commit ou variáveis públicas.
+- A aplicação deve exigir autenticação e autorização por perfil.
+- Dados pessoais e trabalhistas devem ter controle de acesso e auditoria.
