@@ -29,3 +29,6 @@
 .danger-button:disabled{opacity:.35;cursor:not-allowed}
 .admin-message{grid-column:1/-1;background:#1b3b4d;border:1px solid #3b647a;border-radius:8px;color:#a9e6fa;padding:12px;font-size:11px}
 @media(max-width:760px){.admin-tools{grid-template-columns:1fr}.danger-tool{grid-column:auto}}
+
+.employee-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.employee-actions .danger-button{padding:7px 10px;font-size:10px}
