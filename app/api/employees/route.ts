@@ -96,19 +96,38 @@ export async function PATCH(request: Request) {
     const p = await profile();
     if (!p || !["administrador", "rh", "dp"].includes(p.role))
       return NextResponse.json({ error: "Sem permissão para alterar colaboradores." }, { status: 403 });
-    const { id, status } = await request.json();
-    if (!id || !["Ativo", "Inativo"].includes(status))
-      return NextResponse.json({ error: "Informe o colaborador e um status válido." }, { status: 400 });
+    const body = await request.json();
     const db = sql();
-    const result = await db`UPDATE employees SET status=${status}, updated_at=now()
-      WHERE id=${id} AND company_id=${p.company_id} RETURNING id`;
-    if (!result.length) return NextResponse.json({ error: "Colaborador não encontrado." }, { status: 404 });
-    await db`INSERT INTO audit_logs(company_id,actor_user_id,action,entity,entity_id)
-      VALUES(${p.company_id},${p.id},${status === "Ativo" ? "reactivate" : "deactivate"},${"employee"},${id})`;
-    return NextResponse.json({ success: true });
+    if (body.status && Object.keys(body).every(k => ["id","status"].includes(k))) {
+      const { id, status } = body;
+      if (!id || !["Ativo", "Inativo"].includes(status))
+        return NextResponse.json({ error: "Informe o colaborador e um status válido." }, { status: 400 });
+      const result = await db`UPDATE employees SET status=${status}, updated_at=now()
+        WHERE id=${id} AND company_id=${p.company_id} RETURNING id`;
+      if (!result.length) return NextResponse.json({ error: "Colaborador não encontrado." }, { status: 404 });
+      await db`INSERT INTO audit_logs(company_id,actor_user_id,action,entity,entity_id)
+        VALUES(${p.company_id},${p.id},${status === "Ativo" ? "reactivate" : "deactivate"},${"employee"},${id})`;
+      return NextResponse.json({ success: true });
+    }
+    const id=String(body.id||"");
+    const fullName=String(body.full_name||"").trim();
+    const salary=Number(body.salary??0);
+    if(!id||!fullName)return NextResponse.json({error:"Informe o colaborador e o nome completo."},{status:400});
+    if(!Number.isFinite(salary)||salary<0)return NextResponse.json({error:"Informe um salário válido."},{status:400});
+    const current=await db`SELECT id FROM employees WHERE id=${id} AND company_id=${p.company_id} LIMIT 1`;
+    if(!current.length)return NextResponse.json({error:"Colaborador não encontrado."},{status:404});
+    let departmentId:string|null=null;let positionId:string|null=null;
+    const departmentName=String(body.department_name||"").trim();
+    const positionName=String(body.position_name||"").trim();
+    if(departmentName){const found=await db`SELECT id FROM departments WHERE company_id=${p.company_id} AND lower(name)=lower(${departmentName}) LIMIT 1`;if(found.length)departmentId=found[0].id;else{const made=await db`INSERT INTO departments(company_id,name) VALUES(${p.company_id},${departmentName}) RETURNING id`;departmentId=made[0].id;}}
+    if(positionName){const found=await db`SELECT id FROM job_positions WHERE company_id=${p.company_id} AND lower(name)=lower(${positionName}) LIMIT 1`;if(found.length)positionId=found[0].id;else{const made=await db`INSERT INTO job_positions(company_id,department_id,name) VALUES(${p.company_id},${departmentId},${positionName}) RETURNING id`;positionId=made[0].id;}}
+    await db`UPDATE employees SET employee_code=${body.employee_code||null},full_name=${fullName},cpf=${body.cpf||null},pis=${body.pis||null},birth_date=${body.birth_date||null},email=${body.email||null},phone=${body.phone||null},position_id=${positionId},department_id=${departmentId},admission_date=${body.admission_date||null},salary=${salary},contract_type=${body.contract_type||"CLT"},workload_hours=${body.workload_hours?Number(body.workload_hours):null},cost_center=${body.cost_center||null},notes=${body.notes||null},updated_at=now() WHERE id=${id} AND company_id=${p.company_id}`;
+    await db`INSERT INTO audit_logs(company_id,actor_user_id,action,entity,entity_id,details)
+      VALUES(${p.company_id},${p.id},${"update"},${"employee"},${id},jsonb_build_object('updated_fields',${JSON.stringify(["employee_code","full_name","cpf","pis","birth_date","email","phone","department","position","admission_date","salary","contract_type","workload_hours","cost_center","notes"])}::jsonb))`;
+    return NextResponse.json({success:true});
   } catch (error) {
     console.error("PATCH /api/employees", error);
-    return NextResponse.json({ error: "Não foi possível alterar o status do colaborador." }, { status: 500 });
+    return NextResponse.json({ error: "Não foi possível atualizar o cadastro. Confira os dados informados." }, { status: 500 });
   }
 }
 
