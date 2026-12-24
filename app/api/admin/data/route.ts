@@ -14,13 +14,14 @@ async function getAdmin() {
   return rows[0];
 }
 
-const tables = ["departments","job_positions","benefits","employees","employee_documents","employee_benefits","payroll_periods","payroll_items","time_entries","leave_requests","hr_settings","audit_logs"];
+const tables = ["departments","job_positions","benefits","employees","employee_documents","employee_history","employee_benefits","payroll_periods","payroll_items","time_entries","leave_requests","hr_settings","audit_logs"];
 const columns: Record<string,string[]> = {
  departments:["id","company_id","name","cost_center","active","created_at"],
  job_positions:["id","company_id","department_id","name","active","created_at"],
  benefits:["id","company_id","name","description","active","created_at"],
  employees:["id","company_id","employee_code","full_name","cpf","pis","birth_date","email","phone","position_id","department_id","admission_date","termination_date","salary","contract_type","workload_hours","status","cost_center","notes","created_at","updated_at"],
- employee_documents:["id","company_id","employee_id","document_type","storage_key","issue_date","expiry_date","status","created_at"],
+ employee_documents:["id","company_id","employee_id","document_type","storage_key","title","issue_date","expiry_date","status","notes","uploaded_by","created_at","updated_at"],
+ employee_history:["id","company_id","employee_id","event_type","event_date","title","description","created_by","created_at"],
  employee_benefits:["id","company_id","employee_id","benefit_id","monthly_amount","start_date","end_date","status","created_at"],
  payroll_periods:["id","company_id","reference_month","status","created_at"],
  payroll_items:["id","company_id","payroll_period_id","employee_id","base_salary","earnings","deductions","fgts","inss","irrf","net_pay","notes","created_at"],
@@ -40,6 +41,7 @@ export async function GET() {
  benefits:db`SELECT * FROM benefits WHERE company_id=${p.company_id}`,
  employees:db`SELECT * FROM employees WHERE company_id=${p.company_id}`,
  employee_documents:db`SELECT * FROM employee_documents WHERE company_id=${p.company_id}`,
+ employee_history:db`SELECT * FROM employee_history WHERE company_id=${p.company_id}`,
  employee_benefits:db`SELECT * FROM employee_benefits WHERE company_id=${p.company_id}`,
  payroll_periods:db`SELECT * FROM payroll_periods WHERE company_id=${p.company_id}`,
  payroll_items:db`SELECT * FROM payroll_items WHERE company_id=${p.company_id}`,
@@ -86,6 +88,7 @@ export async function DELETE() {
   await db`DELETE FROM leave_requests WHERE company_id=${p.company_id}`;
   await db`DELETE FROM time_entries WHERE company_id=${p.company_id}`;
   await db`DELETE FROM employee_documents WHERE company_id=${p.company_id}`;
+  await db`DELETE FROM employee_history WHERE company_id=${p.company_id}`;
   await db`DELETE FROM employee_benefits WHERE company_id=${p.company_id}`;
   await db`DELETE FROM employees WHERE company_id=${p.company_id}`;
   await db`DELETE FROM payroll_periods WHERE company_id=${p.company_id}`;
