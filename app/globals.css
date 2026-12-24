@@ -82,3 +82,14 @@
 @media(max-width:680px){.records-toolbar{align-items:stretch;flex-direction:column}.records-toolbar>label{min-width:0}.records-employee{text-align:left}.records-grid{grid-template-columns:1fr}.records-wide{grid-column:1}.records-actions .primary-button{width:100%}.records-tabs button{flex:1;padding:11px 6px}}
 
 .records-download{display:block;margin-top:6px;color:#7bd8f4;font-size:10px;text-decoration:underline}.records-form input[type=file]{height:auto;padding:9px;background:#0d1b28}.records-form input[type=file]::file-selector-button{border:0;border-radius:6px;padding:7px 10px;margin-right:10px;background:#29475c;color:#e8f5fb;cursor:pointer}
+
+
+/* Folha de pagamento — competência integrada à paleta azul-marinho */
+.payroll-module .payroll-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:18px 0 20px}
+.payroll-module .payroll-toolbar>label{display:grid;gap:7px;color:#a9bac9;font-size:11px;font-weight:700}
+.payroll-module .payroll-toolbar input[type="month"]{appearance:none;-webkit-appearance:none;min-width:205px;height:43px;padding:0 12px;border:1px solid #40566b;border-radius:9px;background:#101e2c;color:#e7f0f7;color-scheme:dark;font:600 12px 'DM Sans',sans-serif;outline:none;box-shadow:inset 0 1px #ffffff08;transition:border-color .18s,box-shadow .18s}
+.payroll-module .payroll-toolbar input[type="month"]:hover{border-color:#58758c;background:#132536}
+.payroll-module .payroll-toolbar input[type="month"]:focus{border-color:#58b8d9;box-shadow:0 0 0 3px #58b8d91c}
+.payroll-module .payroll-toolbar input[type="month"]::-webkit-calendar-picker-indicator{opacity:.78;filter:invert(.82) sepia(.12) saturate(.8);cursor:pointer}
+.payroll-module .payroll-toolbar .primary-button{min-height:43px;background:linear-gradient(110deg,#55b8d8,#328eae);color:#071d2b;box-shadow:0 5px 16px #2b91b52a}
+.payroll-module .payroll-toolbar .primary-button:hover{background:linear-gradient(110deg,#69c9e5,#3b9fbe)}
