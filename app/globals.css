@@ -90,6 +90,6 @@
 .payroll-module .payroll-toolbar input[type="month"]{appearance:none;-webkit-appearance:none;min-width:205px;height:43px;padding:0 12px;border:1px solid #40566b;border-radius:9px;background:#101e2c;color:#e7f0f7;color-scheme:dark;font:600 12px 'DM Sans',sans-serif;outline:none;box-shadow:inset 0 1px #ffffff08;transition:border-color .18s,box-shadow .18s}
 .payroll-module .payroll-toolbar input[type="month"]:hover{border-color:#58758c;background:#132536}
 .payroll-module .payroll-toolbar input[type="month"]:focus{border-color:#58b8d9;box-shadow:0 0 0 3px #58b8d91c}
-.payroll-module .payroll-toolbar input[type="month"]::-webkit-calendar-picker-indicator{opacity:.78;filter:invert(.82) sepia(.12) saturate(.8);cursor:pointer}
+.payroll-module .payroll-toolbar input[type="month"]::-webkit-calendar-picker-indicator{opacity:1;filter:invert(69%) sepia(30%) saturate(760%) hue-rotate(155deg) brightness(94%) contrast(88%);cursor:pointer;transition:filter .18s}.payroll-module .payroll-toolbar input[type="month"]:hover::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(30%) saturate(900%) hue-rotate(155deg) brightness(105%) contrast(92%)}
 .payroll-module .payroll-toolbar .primary-button{min-height:43px;background:linear-gradient(110deg,#55b8d8,#328eae);color:#071d2b;box-shadow:0 5px 16px #2b91b52a}
 .payroll-module .payroll-toolbar .primary-button:hover{background:linear-gradient(110deg,#69c9e5,#3b9fbe)}
