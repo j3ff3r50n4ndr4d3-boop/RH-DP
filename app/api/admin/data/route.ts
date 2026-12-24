@@ -65,7 +65,7 @@ export async function POST(request:Request) {
     const cols=["company_id",...keys]; const vals=[p.company_id,...keys.map(k=>row[k])];
     const placeholders=vals.map((_,i)=>"$"+(i+1)).join(",");
     const updates=keys.filter(k=>k!=="id").map(k=>k+"=EXCLUDED."+k);
-    const conflict=keys.includes("id") ? "ON CONFLICT (id) DO "+(updates.length?"UPDATE SET "+updates.join(","):"NOTHING") : "";
+    const conflictKey=table==="hr_settings"?"company_id":(keys.includes("id")?"id":null);\n    const conflict=conflictKey ? "ON CONFLICT ("+conflictKey+") DO "+(updates.length?"UPDATE SET "+updates.join(","):"NOTHING") : "";
     const query="INSERT INTO public."+table+" ("+cols.join(",")+") VALUES ("+placeholders+") "+conflict;
     await db.query(query,vals); restored++;
    }
