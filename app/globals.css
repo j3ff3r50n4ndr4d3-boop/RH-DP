@@ -4,3 +4,14 @@
 @media(max-width:1100px){.app-shell{grid-template-columns:210px minmax(0,1fr)}.content-area{padding:25px 20px}.topbar{padding:0 20px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.app-shell{display:block}.sidebar{position:relative;height:auto;min-height:0;padding:12px 14px;border-right:0;border-bottom:1px solid #344253}.brand-lockup{padding:2px 4px 12px}.nav-caption{display:none}.side-nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:3px}.side-nav a{white-space:nowrap;height:36px;font-size:10px;padding:0 10px}.side-nav a svg{width:14px;height:14px}.sidebar-bottom{display:none}.topbar{height:48px;padding:0 15px}.breadcrumb{font-size:8px}.today-chip{display:none}.top-actions{gap:8px}.content-area{padding:22px 13px}.page-heading{align-items:flex-start}.page-heading h1{font-size:23px}.page-heading p{font-size:10px;max-width:230px;line-height:1.5}.primary-button{font-size:9px;padding:10px}.analytics-grid{grid-template-columns:1fr}.stat-card{min-height:115px;padding:13px}.stat-card>strong{font-size:22px}.stat-foot{display:block}.stat-foot small{display:block;margin-top:4px}.glass-panel{padding:15px}.employee-form{grid-template-columns:1fr}.employee-form button{width:100%}}
 @media(max-width:420px){.stats-grid{gap:8px}.stat-top{font-size:8px}.stat-top i{width:27px;height:27px}.stat-card>strong{font-size:19px}.page-heading{gap:8px}.page-heading .primary-button{max-width:112px;line-height:1.4}.panel-heading h2{font-size:13px}}
+/* Complete employee registration */
+.employee-form{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.employee-form label{min-width:0}
+.employee-form input,.employee-form select,.employee-form textarea{width:100%;box-sizing:border-box;background:#101c29;border:1px solid #3a4c60;border-radius:7px;padding:10px;color:#edf4fc;outline:none;font:inherit;font-size:11px}
+.employee-form textarea{min-height:76px;resize:vertical}
+.employee-form input:focus,.employee-form select:focus,.employee-form textarea:focus{border-color:#5dc8ee}
+.employee-form .form-section-title{grid-column:1/-1;color:#70d4f5;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #35485b;padding:8px 0 9px;margin-top:3px}
+.employee-form .wide-field{grid-column:1/-1}
+.employee-form .form-actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+@media(max-width:900px){.employee-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.employee-form{grid-template-columns:1fr}.employee-form .wide-field,.employee-form .form-section-title,.employee-form .form-actions{grid-column:1}}
