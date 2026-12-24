@@ -20,7 +20,7 @@ const columns: Record<string,string[]> = {
  job_positions:["id","company_id","department_id","name","active","created_at"],
  benefits:["id","company_id","name","description","active","created_at"],
  employees:["id","company_id","employee_code","full_name","cpf","pis","birth_date","email","phone","position_id","department_id","admission_date","termination_date","salary","contract_type","workload_hours","status","cost_center","notes","created_at","updated_at"],
- employee_documents:["id","company_id","employee_id","document_type","storage_key","title","issue_date","expiry_date","status","notes","uploaded_by","created_at","updated_at"],
+ employee_documents:["id","company_id","employee_id","document_type","storage_key","title","issue_date","expiry_date","status","notes","uploaded_by","file_name","mime_type","file_size","file_data","created_at","updated_at"],
  employee_history:["id","company_id","employee_id","event_type","event_date","title","description","created_by","created_at"],
  employee_benefits:["id","company_id","employee_id","benefit_id","monthly_amount","start_date","end_date","status","created_at"],
  payroll_periods:["id","company_id","reference_month","status","created_at"],
