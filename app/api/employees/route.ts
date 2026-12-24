@@ -91,22 +91,47 @@ export async function POST(request: Request) {
   }
 }
 
-export async function DELETE(request: Request) {
+export async function PATCH(request: Request) {
   try {
     const p = await profile();
     if (!p || !["administrador", "rh", "dp"].includes(p.role))
-      return NextResponse.json({ error: "Sem permissão para excluir colaboradores." }, { status: 403 });
-    const { id } = await request.json();
-    if (!id) return NextResponse.json({ error: "Colaborador não informado." }, { status: 400 });
+      return NextResponse.json({ error: "Sem permissão para alterar colaboradores." }, { status: 403 });
+    const { id, status } = await request.json();
+    if (!id || !["Ativo", "Inativo"].includes(status))
+      return NextResponse.json({ error: "Informe o colaborador e um status válido." }, { status: 400 });
     const db = sql();
-    const result = await db`UPDATE employees SET status=${"Inativo"}, updated_at=now()
+    const result = await db`UPDATE employees SET status=${status}, updated_at=now()
       WHERE id=${id} AND company_id=${p.company_id} RETURNING id`;
     if (!result.length) return NextResponse.json({ error: "Colaborador não encontrado." }, { status: 404 });
     await db`INSERT INTO audit_logs(company_id,actor_user_id,action,entity,entity_id)
-      VALUES(${p.company_id},${p.id},${"soft_delete"},${"employee"},${id})`;
+      VALUES(${p.company_id},${p.id},${status === "Ativo" ? "reactivate" : "deactivate"},${"employee"},${id})`;
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("PATCH /api/employees", error);
+    return NextResponse.json({ error: "Não foi possível alterar o status do colaborador." }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const p = await profile();
+    if (!p || p.role !== "administrador")
+      return NextResponse.json({ error: "A exclusão permanente é exclusiva do administrador." }, { status: 403 });
+    const { id, confirmName } = await request.json();
+    if (!id || !confirmName) return NextResponse.json({ error: "Confirme o nome do colaborador." }, { status: 400 });
+    const db = sql();
+    const employee = await db`SELECT id, full_name FROM employees WHERE id=${id} AND company_id=${p.company_id} LIMIT 1`;
+    if (!employee.length) return NextResponse.json({ error: "Colaborador não encontrado." }, { status: 404 });
+    if (employee[0].full_name !== confirmName) return NextResponse.json({ error: "O nome de confirmação não confere." }, { status: 400 });
+    const payroll = await db`SELECT count(*)::int AS total FROM payroll_items WHERE employee_id=${id} AND company_id=${p.company_id}`;
+    if (Number(payroll[0]?.total || 0) > 0)
+      return NextResponse.json({ error: "Este colaborador possui registros de folha. Para preservar o histórico, não é possível excluí-lo permanentemente. Altere o status para Inativo." }, { status: 409 });
+    await db`DELETE FROM employees WHERE id=${id} AND company_id=${p.company_id}`;
+    await db`INSERT INTO audit_logs(company_id,actor_user_id,action,entity,entity_id)
+      VALUES(${p.company_id},${p.id},${"permanent_delete"},${"employee"},${id})`;
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("DELETE /api/employees", error);
-    return NextResponse.json({ error: "Não foi possível excluir o colaborador." }, { status: 500 });
+    return NextResponse.json({ error: "Não foi possível excluir permanentemente o colaborador." }, { status: 500 });
   }
 }
