@@ -14,7 +14,7 @@ async function getAdmin() {
   return rows[0];
 }
 
-const tables = ["departments","job_positions","benefits","employees","employee_documents","employee_benefits","payroll_periods","payroll_items","time_entries","leave_requests","hr_settings"];
+const tables = ["departments","job_positions","benefits","employees","employee_documents","employee_benefits","payroll_periods","payroll_items","time_entries","leave_requests","hr_settings","audit_logs"];
 const columns: Record<string,string[]> = {
  departments:["id","company_id","name","cost_center","active","created_at"],
  job_positions:["id","company_id","department_id","name","active","created_at"],
@@ -24,9 +24,9 @@ const columns: Record<string,string[]> = {
  employee_benefits:["id","company_id","employee_id","benefit_id","monthly_amount","start_date","end_date","status","created_at"],
  payroll_periods:["id","company_id","reference_month","status","created_at"],
  payroll_items:["id","company_id","payroll_period_id","employee_id","base_salary","earnings","deductions","fgts","inss","irrf","net_pay","notes","created_at"],
- time_entries:["id","company_id","employee_id","entry_date","clock_in","break_start","break_end","clock_out","notes","created_at"],
+ time_entries:["id","company_id","employee_id","entry_date","event_type","hours","notes","created_by","created_at"],
  leave_requests:["id","company_id","employee_id","leave_type","start_date","end_date","status","notes","approved_by","created_at"],
- hr_settings:["company_id","fgts_rate","thirteenth_rate","vacation_rate","employer_charges_rate","updated_at"]
+ hr_settings:["company_id","fgts_rate","thirteenth_rate","vacation_rate","employer_charges_rate","updated_at"],\n audit_logs:["id","company_id","actor_user_id","action","entity","entity_id","details","created_at"]
 };
 
 export async function GET() {
@@ -44,7 +44,7 @@ export async function GET() {
  payroll_items:db`SELECT * FROM payroll_items WHERE company_id=${p.company_id}`,
  time_entries:db`SELECT * FROM time_entries WHERE company_id=${p.company_id}`,
  leave_requests:db`SELECT * FROM leave_requests WHERE company_id=${p.company_id}`,
- hr_settings:db`SELECT * FROM hr_settings WHERE company_id=${p.company_id}`
+ hr_settings:db`SELECT * FROM hr_settings WHERE company_id=${p.company_id}`,\n audit_logs:db`SELECT * FROM audit_logs WHERE company_id=${p.company_id} ORDER BY id`
 };
 for(const table of tables) data[table]=await queries[table];
   return new NextResponse(JSON.stringify({format:"RH-PRO-BACKUP",version:1,createdAt:new Date().toISOString(),companyId:p.company_id,data},null,2),{headers:{"Content-Type":"application/json","Content-Disposition":'attachment; filename="rh-pro-backup.json"',"Cache-Control":"no-store"}});
@@ -57,7 +57,7 @@ export async function POST(request:Request) {
   const payload=await request.json();
   if(payload?.format!=="RH-PRO-BACKUP" || !payload.data || typeof payload.data!=="object") return NextResponse.json({error:"Arquivo de backup inválido."},{status:400});
   const db=sql(); let restored=0;
-  for(const table of ["departments","job_positions","benefits","employees","employee_documents","employee_benefits","payroll_periods","payroll_items","time_entries","leave_requests","hr_settings"]){
+  for(const table of ["departments","job_positions","benefits","employees","employee_documents","employee_benefits","payroll_periods","payroll_items","time_entries","leave_requests","hr_settings","audit_logs"]){
    const rows=payload.data[table]; if(!Array.isArray(rows)) continue;
    for(const row of rows){
     if(!row || typeof row!=="object") continue;
