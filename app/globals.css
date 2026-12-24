@@ -32,3 +32,46 @@
 
 .employee-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .employee-actions .danger-button{padding:7px 10px;font-size:10px}
+
+
+/* Formulários de benefícios — campos com largura correta */
+.benefits-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;align-items:stretch}
+.benefits-forms .admin-tool{width:100%;min-width:0;align-items:stretch;gap:13px}
+.benefits-forms .admin-tool label{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0;color:#a9bbca;font-size:11px;font-weight:600}
+.benefits-forms input,.benefits-forms select,.benefits-forms textarea{display:block;width:100%;min-width:0;max-width:100%;height:43px;padding:0 13px;border:1px solid #40566b;border-radius:9px;background:#0f1d2a;color:#edf5fb;font:inherit;font-size:12px;outline:none;box-sizing:border-box}
+.benefits-forms input::placeholder{color:#71879a}
+.benefits-forms input:focus,.benefits-forms select:focus,.benefits-forms textarea:focus{border-color:#61c9ed;box-shadow:0 0 0 3px #55c7ee20}
+.benefit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;min-width:0}
+.benefits-forms .primary-button{align-self:flex-start;min-height:40px}
+@media(max-width:760px){.benefits-forms{grid-template-columns:1fr}.benefit-fields{grid-template-columns:1fr}}
+/* Tela de login premium */
+.login-page{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:36px 22px 22px;background:radial-gradient(ellipse at 12% 15%,#1d526b 0%,transparent 38%),radial-gradient(ellipse at 90% 85%,#173d50 0%,transparent 35%),linear-gradient(135deg,#08131f,#111e2d 55%,#0b1723);color:#eef7fc}
+.login-glow{position:absolute;z-index:-1;border:1px solid #7edcf522;border-radius:50%;pointer-events:none}.login-glow-one{width:650px;height:650px;top:-400px;left:-190px}.login-glow-two{width:520px;height:520px;right:-260px;bottom:-320px}
+.login-layout{width:min(1040px,100%);min-height:620px;display:grid;grid-template-columns:1.05fr .95fr;border:1px solid #49627688;border-radius:25px;overflow:hidden;background:#142333cc;box-shadow:0 35px 100px #0008;backdrop-filter:blur(18px)}
+.login-showcase{padding:42px 48px 32px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:linear-gradient(155deg,#17384b,#102332 65%,#122b3a);overflow:hidden}
+.login-showcase:after{content:"L";position:absolute;right:-20px;bottom:-125px;font:800 440px Manrope;color:#ffffff08;pointer-events:none}
+.login-brand{display:flex;align-items:center;gap:13px;z-index:1}.login-brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#a8e8f8,#43a9d1);color:#092132;font:800 27px Manrope;box-shadow:0 8px 30px #42c5ec44}
+.login-brand b{display:block;font-size:13px;letter-spacing:2px}.login-brand i{font-style:normal;color:#8bdcf5}.login-brand small{display:block;color:#91aabd;font-size:9px;letter-spacing:2.5px;margin-top:5px}
+.login-showcase-copy{max-width:430px;z-index:1;margin:70px 0}.login-kicker{font-size:9px;letter-spacing:2.2px;font-weight:800;color:#78d2f1}
+.login-showcase-copy h1{font:700 clamp(34px,4.5vw,52px)/1.12 Manrope;letter-spacing:-1.8px;margin:20px 0}.login-showcase-copy h1 em{font-style:normal;color:#7dd7f3}.login-showcase-copy>p{font-size:13px;line-height:1.9;color:#a9bdcb;max-width:390px}
+.login-feature-list{display:grid;gap:17px;margin-top:42px}.login-feature-list span{font-size:12px;color:#d7e5ee;display:flex;align-items:center;gap:14px}.login-feature-list b{font:700 10px Manrope;color:#75d0ef;border:1px solid #4e91aa;border-radius:8px;padding:7px 8px}
+.login-showcase-foot{z-index:1;font-size:9px;letter-spacing:1.7px;color:#7999ac}.login-showcase-foot span{color:#6bd0f1;padding:0 7px}
+.login-card{padding:48px clamp(28px,5vw,62px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#1c2d3e,#172637)}
+.login-card-top{display:flex;align-items:center;gap:10px;color:#83a2b8;font-size:9px;letter-spacing:1.8px;font-weight:800;margin-bottom:38px}.login-lock{width:34px;height:34px;border-radius:10px;background:#24475d;color:#8cdef7;display:grid;place-items:center;font-size:19px}
+.login-heading{margin-bottom:28px}.login-heading h2{font:700 29px Manrope;letter-spacing:-.8px;margin:10px 0}.login-heading p{font-size:12px;color:#91a8b9;line-height:1.6;margin:0}
+.login-form{display:grid;gap:10px}.login-form>label,.login-password-heading label{font-size:11px;color:#d1dce5;font-weight:700}.login-input-wrap{height:49px;display:flex;align-items:center;gap:11px;padding:0 13px;border:1px solid #40566b;border-radius:10px;background:#101d2a;transition:.2s}.login-input-wrap:focus-within{border-color:#67cdec;box-shadow:0 0 0 3px #55c7ee20}.login-input-wrap>span{color:#75bad4;font-size:15px}.login-input-wrap input{flex:1;min-width:0;width:100%;height:100%;border:0!important;outline:0;background:transparent!important;color:#f0f7fb;font-size:12px;box-shadow:none!important}.login-input-wrap input::placeholder{color:#71879a}
+.login-password-heading{display:flex;justify-content:space-between;align-items:center;margin-top:7px}.login-password-heading a,.login-help a{font-size:10px;color:#80d7f3;text-decoration:none}.password-toggle{border:0;background:transparent;color:#80d7f3;font-size:10px;font-weight:700;padding:6px}
+.login-submit{height:49px;border:0;border-radius:10px;background:linear-gradient(105deg,#79d9f5,#36a8d3);color:#082031;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;gap:13px;margin-top:12px;box-shadow:0 12px 25px #32a9d344}.login-submit:disabled{opacity:.7;cursor:wait}.login-submit span:last-child{font-size:18px}
+.login-error{background:#4a2933;border:1px solid #92505d;border-radius:8px;color:#ffc5ce;padding:10px;font-size:11px}
+.login-divider{display:flex;align-items:center;gap:12px;margin:28px 0 15px;color:#6f8799;font-size:8px;letter-spacing:1.7px}.login-divider:before,.login-divider:after{content:"";height:1px;background:#354b5e;flex:1}
+.login-help{text-align:center;color:#92a6b7;font-size:10px}.login-security{margin-top:25px;padding-top:16px;border-top:1px solid #34485a;color:#748da1;font-size:9px;line-height:1.6;text-align:center}
+.login-spinner{width:13px;height:13px;border:2px solid #16445b;border-top-color:transparent;border-radius:50%;display:inline-block;animation:login-spin .7s linear infinite}@keyframes login-spin{to{transform:rotate(360deg)}}
+.login-footer{margin-top:18px;color:#69859a;font-size:8px;letter-spacing:1.6px;text-align:center}.login-footer span{color:#5ac6eb;padding:0 7px}
+@media(max-width:760px){.login-page{padding:18px 12px}.login-layout{grid-template-columns:1fr;min-height:0;max-width:480px}.login-showcase{padding:24px 25px 20px;min-height:230px}.login-showcase-copy{margin:34px 0 10px}.login-showcase-copy h1{font-size:32px;margin:12px 0}.login-showcase-copy>p{font-size:11px}.login-feature-list{display:none}.login-showcase-foot{display:none}.login-card{padding:30px 25px}.login-card-top{margin-bottom:24px}.login-heading h2{font-size:25px}}
+@media(max-width:390px){.login-showcase{min-height:205px}.login-showcase-copy h1{font-size:28px}.login-card{padding:25px 19px}}
+/* Formulário de assiduidade */
+.attendance-toolbar{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 0}.attendance-toolbar label{display:grid;gap:7px;color:#91a8b9;font-size:9px;letter-spacing:1px;font-weight:800}.attendance-toolbar input{background:#101d2a;border:1px solid #40566b;border-radius:8px;padding:10px;color:#eff7fc}
+.attendance-entry-card{margin-top:18px;padding:20px;background:linear-gradient(145deg,#172a3a,#132333);border:1px solid #3b5266;border-radius:14px}
+.attendance-entry-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}.attendance-entry-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#214a61;color:#80d8f5;font-size:20px}.attendance-entry-heading h3{margin:0 0 5px;font-size:14px}.attendance-entry-heading p{margin:0;color:#8fa6b8;font-size:10px}
+.attendance-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;width:100%}.attendance-field{display:flex;flex-direction:column;gap:7px;min-width:0;color:#a9bdcb;font-size:11px;font-weight:600}.attendance-field input,.attendance-field select,.attendance-field textarea{width:100%;min-width:0;box-sizing:border-box;background:#0d1b28;border:1px solid #3d566c;border-radius:9px;padding:11px 12px;color:#edf5fb;font:inherit;font-size:12px;outline:none}.attendance-field input,.attendance-field select{height:43px}.attendance-field textarea{resize:vertical;min-height:70px}.attendance-field input:focus,.attendance-field select:focus,.attendance-field textarea:focus{border-color:#63cbed;box-shadow:0 0 0 3px #55c7ee20}.attendance-wide,.attendance-form-actions{grid-column:1/-1}.attendance-form-actions{display:flex;justify-content:flex-end}
+@media(max-width:650px){.attendance-form-grid{grid-template-columns:1fr}.attendance-wide,.attendance-form-actions{grid-column:1}.attendance-toolbar{align-items:stretch;flex-direction:column}}
