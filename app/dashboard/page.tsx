@@ -40,7 +40,7 @@ export default function Dashboard(){
 <label>Tipo de contrato<select value={contract} onChange={e=>setContract(e.target.value)}><option>CLT</option><option>Temporário</option><option>Aprendiz</option><option>Estágio</option><option>Autônomo</option><option>Terceirizado</option></select></label>
 <label>Jornada semanal (horas)<input type="number" min="0" max="60" step=".5" value={workload} onChange={e=>setWorkload(e.target.value)}/></label>
 <label>Salário-base (R$) *<input required type="number" min="0" step=".01" value={salary} onChange={e=>setSalary(e.target.value)} placeholder="0,00"/></label>
-<label>Status<select value={status} onChange={e=>setStatus(e.target.value)}><option>Ativo</option><option>Experiência</option><option>Afastado</option></select></label>
+<label>Status<select value={status} disabled={!!editingId} onChange={e=>setStatus(e.target.value)}><option>Ativo</option><option>Experiência</option><option>Afastado</option></select>{editingId&&<small className="small-note">Use os botões Ativar/Inativar na lista para alterar o status.</small>}</label>
 <label>Centro de custo<input value={costCenter} onChange={e=>setCostCenter(e.target.value)} placeholder="Centro de custo"/></label>
 <label className="wide-field">Observações<textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Anotações internas"/></label>
 <div className="form-actions"><button type="button" className="outline-button" onClick={()=>{setShow(false);setEditingId(null)}}>Cancelar</button><button className="primary-button" disabled={saving}>{saving?"Salvando...":editingId?"Salvar alterações":"Salvar colaborador"}</button></div>
