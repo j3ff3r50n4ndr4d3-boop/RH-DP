@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+import { authClient } from "@/lib/auth/client";
+export default function ForgotPassword(){
+ const [email,setEmail]=useState("lojasluxury.rh.dp@gmail.com");const [message,setMessage]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");setError("");try{const result=await authClient.requestPasswordReset({email,redirectTo:window.location.origin+"/reset-password"});if(result.error)throw new Error(result.error.message||"Não foi possível enviar o e-mail.");setMessage("Se o endereço estiver cadastrado, você receberá um e-mail com o link para criar ou redefinir sua senha. Verifique também o spam.")}catch(err){setError(err instanceof Error?err.message:"Não foi possível solicitar a redefinição.")}finally{setBusy(false)}}
+ return <main className="login"><section className="loginbox"><div className="brand" style={{color:"#172033",padding:0}}>RH <span>PRO</span></div><p className="eyebrow">LUXURY FOR WOMEN · PRIMEIRO ACESSO</p><h1>Configurar senha</h1><p className="muted">Informe o e-mail do administrador. Enviaremos um link seguro para criar sua senha.</p><form onSubmit={submit}><div className="field"><label>E-mail</label><input className="input" type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></div>{error&&<p className="error">{error}</p>}{message&&<p className="muted">{message}</p>}<button style={{width:"100%"}} disabled={busy}>{busy?"Enviando...":"Enviar link seguro"}</button></form><p className="footnote"><a href="/login">Voltar para entrar</a></p></section></main>
+}
