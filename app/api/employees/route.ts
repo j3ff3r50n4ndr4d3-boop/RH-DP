@@ -99,7 +99,7 @@ export async function DELETE(request: Request) {
     const { id } = await request.json();
     if (!id) return NextResponse.json({ error: "Colaborador não informado." }, { status: 400 });
     const db = sql();
-    const result = await db`UPDATE employees SET status=${"Excluído"}, updated_at=now()
+    const result = await db`UPDATE employees SET status=${"Inativo"}, updated_at=now()
       WHERE id=${id} AND company_id=${p.company_id} RETURNING id`;
     if (!result.length) return NextResponse.json({ error: "Colaborador não encontrado." }, { status: 404 });
     await db`INSERT INTO audit_logs(company_id,actor_user_id,action,entity,entity_id)
