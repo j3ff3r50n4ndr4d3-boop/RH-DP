@@ -15,3 +15,17 @@
 .employee-form .form-actions{grid-column:1/-1;display:flex;justify-content:flex-end}
 @media(max-width:900px){.employee-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.employee-form{grid-template-columns:1fr}.employee-form .wide-field,.employee-form .form-section-title,.employee-form .form-actions{grid-column:1}}
+
+.admin-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.admin-tool{background:#142231;border:1px solid #35485b;border-radius:10px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.admin-tool h3{margin:0;color:#e3eef7;font-size:14px}
+.admin-tool p{margin:0 0 6px;color:#91a5b8;font-size:11px;line-height:1.6;flex:1}
+.admin-tool .primary-button,.admin-tool .outline-button,.admin-tool .danger-button{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.file-pick{position:relative;overflow:hidden}
+.danger-tool{grid-column:1/-1;border-color:#76434b;background:#281f28}
+.danger-tool label{display:grid;gap:7px;color:#e0b4ba;font-size:10px;width:min(100%,360px)}
+.danger-tool input{background:#101c29;border:1px solid #6d4750;border-radius:7px;padding:10px;color:#fff}
+.danger-button{background:#a83f4c;border:1px solid #d16a75;color:#fff;border-radius:7px;padding:10px 14px;font-size:11px;font-weight:800}
+.danger-button:disabled{opacity:.35;cursor:not-allowed}
+.admin-message{grid-column:1/-1;background:#1b3b4d;border:1px solid #3b647a;border-radius:8px;color:#a9e6fa;padding:12px;font-size:11px}
+@media(max-width:760px){.admin-tools{grid-template-columns:1fr}.danger-tool{grid-column:auto}}
