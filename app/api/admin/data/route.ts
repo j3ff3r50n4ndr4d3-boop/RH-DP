@@ -33,7 +33,20 @@ export async function GET() {
  try {
   const p=await getAdmin(); if(!p) return NextResponse.json({error:"Acesso restrito ao administrador."},{status:403});
   const db=sql(); const data:Record<string,unknown[]>={};
-  for(const table of tables) data[table]=await db`SELECT * FROM ${db(table)} WHERE company_id=${p.company_id}`;
+  const queries:Record<string,Promise<any[]>>={
+ departments:db`SELECT * FROM departments WHERE company_id=${p.company_id}`,
+ job_positions:db`SELECT * FROM job_positions WHERE company_id=${p.company_id}`,
+ benefits:db`SELECT * FROM benefits WHERE company_id=${p.company_id}`,
+ employees:db`SELECT * FROM employees WHERE company_id=${p.company_id}`,
+ employee_documents:db`SELECT * FROM employee_documents WHERE company_id=${p.company_id}`,
+ employee_benefits:db`SELECT * FROM employee_benefits WHERE company_id=${p.company_id}`,
+ payroll_periods:db`SELECT * FROM payroll_periods WHERE company_id=${p.company_id}`,
+ payroll_items:db`SELECT * FROM payroll_items WHERE company_id=${p.company_id}`,
+ time_entries:db`SELECT * FROM time_entries WHERE company_id=${p.company_id}`,
+ leave_requests:db`SELECT * FROM leave_requests WHERE company_id=${p.company_id}`,
+ hr_settings:db`SELECT * FROM hr_settings WHERE company_id=${p.company_id}`
+};
+for(const table of tables) data[table]=await queries[table];
   return new NextResponse(JSON.stringify({format:"RH-PRO-BACKUP",version:1,createdAt:new Date().toISOString(),companyId:p.company_id,data},null,2),{headers:{"Content-Type":"application/json","Content-Disposition":'attachment; filename="rh-pro-backup.json"',"Cache-Control":"no-store"}});
  } catch(e){console.error("backup",e);return NextResponse.json({error:"Falha ao gerar backup."},{status:500})}
 }
