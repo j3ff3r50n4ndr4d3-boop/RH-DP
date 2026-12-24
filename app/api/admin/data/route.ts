@@ -26,7 +26,8 @@ const columns: Record<string,string[]> = {
  payroll_items:["id","company_id","payroll_period_id","employee_id","base_salary","earnings","deductions","fgts","inss","irrf","net_pay","notes","created_at"],
  time_entries:["id","company_id","employee_id","entry_date","event_type","hours","notes","created_by","created_at"],
  leave_requests:["id","company_id","employee_id","leave_type","start_date","end_date","status","notes","approved_by","created_at"],
- hr_settings:["company_id","fgts_rate","thirteenth_rate","vacation_rate","employer_charges_rate","updated_at"],\n audit_logs:["id","company_id","actor_user_id","action","entity","entity_id","details","created_at"]
+ hr_settings:["company_id","fgts_rate","thirteenth_rate","vacation_rate","employer_charges_rate","updated_at"],
+ audit_logs:["id","company_id","actor_user_id","action","entity","entity_id","details","created_at"]
 };
 
 export async function GET() {
@@ -44,7 +45,8 @@ export async function GET() {
  payroll_items:db`SELECT * FROM payroll_items WHERE company_id=${p.company_id}`,
  time_entries:db`SELECT * FROM time_entries WHERE company_id=${p.company_id}`,
  leave_requests:db`SELECT * FROM leave_requests WHERE company_id=${p.company_id}`,
- hr_settings:db`SELECT * FROM hr_settings WHERE company_id=${p.company_id}`,\n audit_logs:db`SELECT * FROM audit_logs WHERE company_id=${p.company_id} ORDER BY id`
+ hr_settings:db`SELECT * FROM hr_settings WHERE company_id=${p.company_id}`,
+ audit_logs:db`SELECT * FROM audit_logs WHERE company_id=${p.company_id} ORDER BY id`
 };
 for(const table of tables) data[table]=await queries[table];
   return new NextResponse(JSON.stringify({format:"RH-PRO-BACKUP",version:1,createdAt:new Date().toISOString(),companyId:p.company_id,data},null,2),{headers:{"Content-Type":"application/json","Content-Disposition":'attachment; filename="rh-pro-backup.json"',"Cache-Control":"no-store"}});
@@ -65,7 +67,8 @@ export async function POST(request:Request) {
     const cols=["company_id",...keys]; const vals=[p.company_id,...keys.map(k=>row[k])];
     const placeholders=vals.map((_,i)=>"$"+(i+1)).join(",");
     const updates=keys.filter(k=>k!=="id").map(k=>k+"=EXCLUDED."+k);
-    const conflictKey=table==="hr_settings"?"company_id":(keys.includes("id")?"id":null);\n    const conflict=conflictKey ? "ON CONFLICT ("+conflictKey+") DO "+(updates.length?"UPDATE SET "+updates.join(","):"NOTHING") : "";
+    const conflictKey=table==="hr_settings"?"company_id":(keys.includes("id")?"id":null);
+    const conflict=conflictKey ? "ON CONFLICT ("+conflictKey+") DO "+(updates.length?"UPDATE SET "+updates.join(","):"NOTHING") : "";
     const query="INSERT INTO public."+table+" ("+cols.join(",")+") VALUES ("+placeholders+") "+conflict;
     await db.query(query,vals); restored++;
    }
