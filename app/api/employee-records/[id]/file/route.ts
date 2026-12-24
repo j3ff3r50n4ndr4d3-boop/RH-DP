@@ -1,0 +1,7 @@
+import {NextResponse} from "next/server";
+import {neon} from "@neondatabase/serverless";
+import {auth} from "@/lib/auth/server";
+export const dynamic="force-dynamic";
+const db=()=>neon(process.env.DATABASE_URL!);
+async function profile():Promise<any>{const {data}=await auth.getSession();if(!data?.user)return null;const r=await db()`SELECT id,company_id,role,active FROM user_profiles WHERE id=${data.user.id} LIMIT 1`;return r.length&&r[0].active?{...r[0],userId:data.user.id}:null;}
+export async function GET(_req:Request,{params}:{params:Promise<{id:string}>}){try{const p=await profile();if(!p)return NextResponse.json({error:"Acesso não autorizado."},{status:403});const {id}=await params;const r=await db()`SELECT file_name,mime_type,file_data FROM employee_documents WHERE id=${id} AND company_id=${p.company_id} LIMIT 1`;if(!r.length||!r[0].file_data)return NextResponse.json({error:"Arquivo não encontrado."},{status:404});const raw=atob(r[0].file_data);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const safe=String(r[0].file_name||"documento").replace(/[\"\\]/g,"_");return new Response(bytes,{headers:{"Content-Type":r[0].mime_type||"application/octet-stream","Content-Disposition":"attachment; filename="+encodeURIComponent(safe),"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});}catch(e){console.error("GET employee file",e);return NextResponse.json({error:"Falha ao baixar arquivo."},{status:500});}}
