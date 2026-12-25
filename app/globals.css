@@ -104,3 +104,12 @@
 .payroll-row-actions{display:flex;gap:6px;flex-wrap:wrap}.adjustment-dialog{width:min(560px,100%);background:#152637;border:1px solid #3c566c;border-radius:15px;overflow:hidden;box-shadow:0 24px 80px #0009}.adjustment-form{display:grid;gap:15px;padding:22px}.adjustment-form>p{margin:0;color:#aebfce;font-size:12px;line-height:1.6}.adjustment-form label{display:grid;gap:7px;color:#dce9f2;font-size:12px;font-weight:700}.adjustment-form input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #40566b;border-radius:8px;background:#0e1c2a;color:#eaf4fa;outline:none}.adjustment-form input:focus{border-color:#58b8d9;box-shadow:0 0 0 3px #58b8d91c}.adjustment-form small{color:#91a6b7;font-size:10px;font-weight:400;line-height:1.5}.adjustment-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:5px}
 
 .attendance-payroll-panel{margin:16px 0;padding:16px;border:1px solid #35556a;border-radius:12px;background:#102333}.attendance-payroll-panel>div:first-child{margin-bottom:12px}.attendance-payroll-panel strong{color:#dff4fb;font-size:13px}.attendance-payroll-panel p{margin:5px 0 0;color:#9eb4c5;font-size:11px;line-height:1.55}
+
+
+/* Dashboard da folha: KPIs no topo e grade responsiva */
+.payroll-module .payroll-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 22px;align-items:stretch}
+.payroll-module .payroll-stats .stat-card{min-width:0;min-height:118px;padding:18px 20px;display:flex;flex-direction:column;justify-content:flex-start}
+.payroll-module .payroll-stats .stat-top{min-height:28px;line-height:1.45;max-width:100%;overflow-wrap:anywhere}
+.payroll-module .payroll-stats .stat-card>strong{font-size:clamp(21px,2vw,28px);line-height:1.25;white-space:nowrap}
+@media(max-width:1050px){.payroll-module .payroll-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.payroll-module .payroll-stats{grid-template-columns:1fr;gap:10px}.payroll-module .payroll-stats .stat-card{min-height:94px;padding:15px 16px}.payroll-module .payroll-stats .stat-card>strong{font-size:24px}}
