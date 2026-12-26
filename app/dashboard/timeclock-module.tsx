@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-type Employee={id:string;full_name:string;employee_code?:string|null;workload_hours?:number|null};
+type Employee={id:string;full_name:string;employee_code?:string|null;cpf?:string|null;workload_hours?:number|null};
 type Entry={id:string;employee_id:string;full_name:string;work_date:string;clock_in:string|null;break_start:string|null;break_end:string|null;clock_out:string|null;notes:string|null;status:string};
 const br=(s:string)=>s?new Date(s.slice(0,10)+"T12:00:00").toLocaleDateString("pt-BR"):"—";
 const hm=(s:string|null)=>s?String(s).slice(0,5):"";
